@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>検索結果</title>
+  </head>
+  <body>
+    <h1>検索結果</h1>
+    <p>キーワード: <%= keyword %>(<%= posts.length %>件)</p>
+    <a href="/"><button type="button">メインページへ戻る</button></a>
+
+    <% if (posts.length === 0) { %>
+    <p>見つかりませんでした。</p>
+    <% } %>
+    <% for (let i = 0; i < posts.length; i++) { %>
+    <div>
+      <h3><%= posts[i].title %></h3>
+      <p>投稿日: <%= posts[i].postedAt.toLocaleDateString("ja-JP") %></p>
+      <p><%= posts[i].content %></p>
+    </div>
+    <hr />
+    <% } %>
+  </body>
+</html>
